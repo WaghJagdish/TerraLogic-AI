@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TerraLogic AI - Land Registration</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#6ffbbe",
+                        "surface-container-low": "#131b2e",
+                        "on-surface": "#dae2fd",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "error": "#ffb4ab",
+                        "on-background": "#dae2fd",
+                        "on-surface-variant": "#bbcabf",
+                        "on-error": "#690005",
+                        "on-secondary": "#00354a",
+                        "surface-bright": "#31394d",
+                        "on-primary": "#003824",
+                        "on-primary-container": "#00422b",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed": "#2a1700",
+                        "primary-container": "#10b981",
+                        "surface-container-highest": "#2d3449",
+                        "on-secondary-container": "#00374d",
+                        "outline": "#86948a",
+                        "outline-variant": "#3c4a42",
+                        "secondary-container": "#00a6e0",
+                        "on-secondary-fixed": "#001e2c",
+                        "inverse-primary": "#006c49",
+                        "surface": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "surface-variant": "#2d3449",
+                        "surface-container": "#171f33",
+                        "on-primary-fixed": "#002113",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-dim": "#0b1326",
+                        "background": "#0b1326",
+                        "tertiary-container": "#e29100",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#c4e7ff",
+                        "on-primary-fixed-variant": "#005236",
+                        "primary": "#4edea3",
+                        "surface-container-high": "#222a3d",
+                        "tertiary": "#ffb95f",
+                        "on-tertiary-container": "#523200",
+                        "secondary": "#7bd0ff",
+                        "surface-tint": "#4edea3",
+                        "on-tertiary": "#472a00",
+                        "surface-container-lowest": "#060e20"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "container-max": "1440px"
+                    },
+                    fontFamily: {
+                        "hero-metric-mobile": ["Space Grotesk"],
+                        "data-label": ["JetBrains Mono"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-md": ["Geist"],
+                        "hero-metric": ["Space Grotesk"],
+                        "body-lg": ["Geist"]
+                    },
+                    fontSize: {
+                        "hero-metric-mobile": ["36px", { lineHeight: "44px", fontWeight: "700" }],
+                        "data-label": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "hero-metric": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Map Polygon Drawing Mockup Style */
+        .drawing-polygon {
+            stroke: rgba(16, 185, 129, 0.8);
+            stroke-width: 3;
+            fill: rgba(16, 185, 129, 0.2);
+            stroke-dasharray: 8 4;
+            animation: dash 3s linear infinite;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+        
+        /* Deep-Tech Pulse Ring */
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #10B981;
+            opacity: 0;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+        }
+
+        /* Hide scrollbar for clean app feel */
+        ::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-[884px] w-full relative overflow-hidden font-body-md text-body-md flex flex-col antialiased">
+<!-- Map Canvas (Background) -->
+<div class="absolute inset-0 z-0 bg-surface-container-highest bg-cover bg-center" data-alt="A high-resolution, top-down satellite view of a dense, deep green tropical rainforest. A dark, winding river cuts through the lush canopy. The lighting is bright and natural, indicating a clear day. The aesthetic is realistic yet enhanced for a sleek, deep-tech monitoring platform, using a palette of rich natural greens contrasting with deep shadows." data-location="Amazon Basin Sector 4" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXYmgSrW8RxPjvMe1gD9vNKcVCRGp68V5UFzjbSfT0R4GcZnmsp4R5LzRyiSTo_wj5tcvrauLB1yGM8s56IzXFW_usPGx63sL7M1ZoYADgEy9sHuQFfoHLu10MJ2v_9-_DDGhhWpM-F3Wse360SOXRVteuaHc6YJI3xlACLPIt6cckCIrpSwFBQ_m-CUTPGbaLp9baA6VXEXg0sLGRteRdgueBtjMDOH9XxrgI0Do1n5FlvdSpGZBZ3vF8HegqFSAnMnA79B_pn4Xy');">
+<!-- Dark Gradient Overlay for readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-background/80 via-transparent to-background/95"></div>
+<!-- Simulated Drawn Polygon -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 800">
+<polygon class="drawing-polygon" points="150,300 280,250 320,400 200,500 100,420"></polygon>
+<!-- Active Node -->
+<circle cx="280" cy="250" fill="#10B981" r="6"></circle>
+<circle cx="320" cy="400" fill="#10B981" r="6"></circle>
+<circle cx="200" cy="500" fill="#10B981" r="6"></circle>
+<circle cx="100" cy="420" fill="#10B981" r="6"></circle>
+<!-- Pulsing Current Node -->
+<g transform="translate(150,300)">
+<circle fill="#10B981" r="8"></circle>
+</g></svg><div class="pulse-ring"></div>
+<circle fill="#ffffff" r="4"></circle>
+</div>
+<!-- TopAppBar (From JSON) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface/70 backdrop-blur-xl border-b border-white/5 shadow-sm">
+<button class="text-on-surface-variant hover:bg-white/10 transition-colors p-2 rounded-full flex items-center justify-center active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary tracking-tight">TerraLogic AI</h1>
+<div class="text-primary dark:text-primary-fixed flex items-center justify-center p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</header>
+<!-- Map Controls Overlay (Atmospheric Pods) -->
+<div class="absolute top-24 right-margin-mobile z-40 flex flex-col gap-2">
+<div class="bg-surface-container/80 backdrop-blur-2xl border border-white/5 shadow-lg rounded-full flex flex-col p-1">
+<button class="p-3 text-primary bg-primary/10 rounded-full flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">draw</span>
+</button>
+<div class="h-px w-full bg-white/5 my-1"></div>
+<button class="p-3 text-on-surface-variant rounded-full flex items-center justify-center hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">undo</span>
+</button>
+<button class="p-3 text-on-surface-variant rounded-full flex items-center justify-center hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</button>
+</div>
+<!-- Coordinate HUD -->
+<div class="bg-surface-container/80 backdrop-blur-2xl border border-white/5 shadow-lg rounded-lg py-2 px-3 flex flex-col items-end">
+<span class="font-data-label text-[10px] text-on-surface-variant leading-none mb-1">AREA</span>
+<span class="font-data-label text-xs text-primary-fixed leading-none">12.4 HA</span>
+</div>
+</div>
+<!-- Main Content Area / Spacer -->
+<main class="flex-grow z-10 relative pointer-events-none"></main>
+<!-- Bottom Sheet / Registration Panel -->
+<section class="absolute bottom-0 w-full z-50 px-margin-mobile pb-8 pt-4">
+<!-- Glass Container -->
+<div class="bg-surface-container-low/85 backdrop-blur-2xl border border-white/5 shadow-[0px_4px_40px_rgba(0,0,0,0.5)] rounded-[1.5rem] p-5 flex flex-col gap-6 relative overflow-hidden">
+<!-- Decorative top glow -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-primary/40 rounded-b-full blur-sm"></div>
+<!-- Header / Status -->
+<div class="flex items-center justify-between border-b border-white/5 pb-4">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Boundary Definition</h2>
+<!-- Quick Audit Indicator -->
+<div class="flex items-center gap-2 mt-1">
+<div class="relative w-3 h-3 flex items-center justify-center">
+<span class="absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-40 animate-ping"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</div>
+<span class="font-body-md text-[13px] text-on-surface-variant">Quick Audit: Analyzing historical imagery...</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Health Score Card -->
+<div class="bg-surface-container/40 border border-white/5 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-primary/10 rounded-full blur-xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-data-label text-data-label text-on-surface-variant">HEALTH SCORE</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="font-hero-metric-mobile text-hero-metric-mobile text-primary leading-none">8.4</span>
+<span class="font-body-md text-on-surface-variant leading-tight pb-1">/10</span>
+</div>
+</div>
+<!-- Credits Card -->
+<div class="bg-surface-container/40 border border-white/5 rounded-xl p-4 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-secondary/10 rounded-full blur-xl group-hover:bg-secondary/20 transition-all"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">database</span>
+<span class="font-data-label text-data-label text-on-surface-variant">ANNUAL CREDITS</span>
+</div>
+<div class="flex items-end gap-1">
+<span class="font-hero-metric-mobile text-hero-metric-mobile text-on-surface leading-none">450</span>
+<span class="font-data-label text-[10px] text-on-surface-variant leading-tight pb-1">EST.</span>
+</div>
+</div>
+</div>
+<!-- Final Action -->
+<button class="w-full bg-primary-container text-white py-4 rounded-xl font-headline-md text-[18px] font-bold flex justify-center items-center gap-3 relative overflow-hidden transition-transform active:scale-[0.98]">
+<!-- Subtle inner glow on button -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+<span class="material-symbols-outlined relative z-10" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="relative z-10 tracking-wide">Mint to Wallet</span>
+</button>
+</div>
+</section>
+</body></html>

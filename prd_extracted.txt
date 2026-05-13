@@ -1,0 +1,35 @@
+PRD: TerraLogic AI - Frontier Ecological Accounting Protocol
+1. Project Vision
+TerraLogic AI is a high-fidelity GeoAI protocol designed to transform satellite observations into programmable financial assets. Unlike traditional carbon offset projects, TerraLogic implements Autonomous Continuous Verification (ACV) using Multi-Modal Satellite Intelligence (SAR + Optical) and Agentic AI auditing.
+2. System Logic & Backend Requirements
+2.1 Data Fusion Layer
+The backend must implement a Multi-Modal Data Cube using the following sensors:
+• Sentinel-2 (Optical): B4 (Red), B8 (NIR) for NDVI calculations. Threshold: Cloud cover < 15%.
+• Sentinel-1 (SAR): VV/VH Polarization for Above-Ground Biomass (AGB). Crucial for weather-independent sensing.
+• ERA5 Reanalysis: Integration of soil moisture and surface temperature to model sequestration permanence.
+2.2 The Biomass Auditor (AI Logic)
+The core inference engine utilizes a Temporal Fusion Transformer (TFT). Logic flow:
+1. Spatial Segmentation: U-Net/SAM mask to isolate and track specific vegetation parcels.
+2. Regression: Calculate AGB volume. Conversion Logic: [AGB * 0.5 (Carbon Fraction) * 3.67 (CO2 Factor)].
+3. Uncertainty Modeling: Use Bayesian Deep Learning to output 'Confidence Intervals' (e.g., Value ± 0.5 tons).
+3. The Carbon Integrity Index (CII)
+Metric
+Logic / Threshold
+Asset Impact
+Biodiversity Entropy
+Entropy > 0.6 (Natural) vs < 0.2 (Monoculture)
++20% Price Premium
+Temporal Freshness
+Last verified < 7 days (High Trust) vs > 30 days (Stale)
+Trust Decay Factor
+Anomaly Trigger
+Biomass Drop > 8% detected via SAR
+Automated Credit Freeze
+Fraud Probability
+Spectral mismatch (AI identified anomalies)
+Asset Revocation
+4. Agentic Auditor Flow (LangGraph)
+1. Monitoring: Agent checks Sentinel tiles every 5 days per GeoJSON polygon.
+2. Anomaly Check: If ΔBiomass < -5%, trigger 'High Alert' status.
+3. Verification Bridge: Agent initiates a Bhashini-powered multi-lingual query to the landowner.
+4. Settlement: Update the Decentralized Ledger (Polygon/Solana) with the new verified state.
